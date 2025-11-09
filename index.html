@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Data Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Javascript Advanced Oppgave 2</p>
+        <h1>Reading Pulse</h1>
+        <p class="lede">
+          Track what you read, see progress at a glance, and keep everything safely in
+          localStorage. No clutter—just the essentials.
+        </p>
+      </div>
+      <button id="seed-btn" type="button" class="btn ghost">Reset demo</button>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <header class="card-head">
+          <p class="eyebrow">Quick entry</p>
+          <h2>Add book</h2>
+        </header>
+        <form id="entry-form" class="form">
+          <input type="hidden" id="entry-id" name="id" />
+          <label>
+            <span>Title</span>
+            <input id="title" name="title" required placeholder="Legends & Lattes" />
+          </label>
+          <label>
+            <span>Author</span>
+            <input id="author" name="author" required placeholder="Travis Baldree" />
+          </label>
+          <label>
+            <span>Genre</span>
+            <input id="genre" name="genre" required placeholder="Fantasy" />
+          </label>
+          <label>
+            <span>Status</span>
+            <select id="status" name="status" required>
+              <option value="planned">Planned</option>
+              <option value="reading">Reading</option>
+              <option value="finished">Finished</option>
+            </select>
+          </label>
+          <label>
+            <span>Pages</span>
+            <input id="pages" name="pages" type="number" min="1" required placeholder="320" />
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Save book</button>
+            <button type="reset" class="btn ghost" id="cancel-edit">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card stretch">
+        <header class="card-head">
+          <p class="eyebrow">Overview</p>
+          <h2>Library insights</h2>
+        </header>
+
+        <div class="filters">
+          <label>
+            <span>Search</span>
+            <input id="search" placeholder="Title or author" />
+          </label>
+          <label>
+            <span>Status</span>
+            <select id="status-filter">
+              <option value="all">All statuses</option>
+              <option value="planned">Planned</option>
+              <option value="reading">Reading</option>
+              <option value="finished">Finished</option>
+            </select>
+          </label>
+          <label>
+            <span>Sort by</span>
+            <select id="sort-by">
+              <option value="title">Title</option>
+              <option value="author">Author</option>
+              <option value="pages">Pages</option>
+              <option value="status">Status</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Genre</th>
+                <th>Status</th>
+                <th>Pages</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="entries"></tbody>
+          </table>
+          <p class="empty" id="empty-state">Nothing here yet. Add a book or adjust filters.</p>
+        </div>
+      </section>
+    </main>
+
+    <template id="entry-row">
+      <tr>
+        <td data-field="title"></td>
+        <td data-field="author"></td>
+        <td data-field="genre"></td>
+        <td data-field="status"></td>
+        <td data-field="pages"></td>
+        <td class="actions">
+          <button data-action="edit" class="btn ghost">Edit</button>
+          <button data-action="delete" class="btn danger ghost">Delete</button>
+        </td>
+      </tr>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
